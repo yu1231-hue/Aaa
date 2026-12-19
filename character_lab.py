@@ -1,0 +1,15 @@
+import streamlit as st
+st.set_page_config(page_title="漢字拆解與識字教學器", page_icon="🈶")
+st.title("🈶 漢字拆解與識字教學器")
+st.write("協助教師整理字形觀察、部件提示與識字活動。")
+char=st.text_input("輸入漢字", "休", max_chars=1)
+meaning=st.text_input("核心字義（教師填寫）","休息")
+known=st.text_input("已學過的相關字","體、信、位")
+if st.button("產生教學草案",type="primary"):
+    st.subheader(f"「{char}」識字教學草案")
+    st.markdown(f"**核心字義：** {meaning}")
+    st.markdown(f"**字形觀察：** 請引導學生觀察「{char}」的整體結構、部件位置與筆畫方向。")
+    st.markdown("**部件探究問題**\n1. 這個字可以分成哪些可辨識部分？\n2. 哪個部分可能提供意義或讀音線索？\n3. 這些線索是否適用於所有相同部件的字？")
+    st.markdown(f"**舊字連結：** {known or '請教師補充學生已學字'}")
+    st.markdown("**課堂活動**\n- 字形拼圖：將部件卡重新組合。\n- 字義配對：將字與圖片／情境配對。\n- 造詞延伸：學生提出兩個常用詞並造句。\n- 出口檢核：不看字卡寫出漢字，並口頭解釋一個詞。")
+    st.warning("本工具不自動判定字源、部首或標準筆順。請以教育部字典及可靠字形資料核對，避免將教學聯想誤當成文字學事實。")
